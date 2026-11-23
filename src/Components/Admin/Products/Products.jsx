@@ -1,19 +1,31 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Products.css";
-import API_URL from "../../../apiConfig";
+import API_URL, { bypassHeaders } from "../../../apiConfig";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   const fetchProducts = async () => {
+    setLoading(true);
+    setLoadError("");
     try {
-      const response = await fetch(`${API_URL}/api/products`);
+      const response = await fetch(`${API_URL}/api/products`, {
+        headers: { ...bypassHeaders },
+      });
       const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to fetch products.");
+      }
+      if (!Array.isArray(data)) {
+        throw new Error(data.message || "The server returned an invalid products response.");
+      }
       setProducts(data);
     } catch (error) {
       console.error("Fetch products error:", error);
+      setLoadError(error.message || "Unable to load products.");
     } finally {
       setLoading(false);
     }
@@ -54,6 +66,12 @@ const Products = () => {
       <div className="products-table-box">
         {loading ? (
           <div className="products-loading">Loading products...</div>
+        ) : loadError ? (
+          <div className="products-empty">
+            <h3>Could not load products</h3>
+            <p>{loadError}</p>
+            <button type="button" onClick={fetchProducts}>Try again</button>
+          </div>
         ) : products.length === 0 ? (
           <div className="products-empty">
             <h3>No products found</h3>

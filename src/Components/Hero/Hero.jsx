@@ -10,12 +10,6 @@ import hero03 from "../../assets/hero_03.png";
 import hero04 from "../../assets/hero_04.png";
 import hero05 from "../../assets/hero_05.png";
 
-// import mHero01 from "../../assets/mobile_hero_01.png";
-// import mHero02 from "../../assets/mobile_hero_02.png";
-// import mHero03 from "../../assets/mobile_hero_03.png";
-// import mHero04 from "../../assets/mobile_hero_04.png";
-// import mHero05 from "../../assets/mobile_hero_05.png";
-
 // Category Images from src/Components/Assets
 import Idols from "../Assets/idols.jpeg";
 import Diyas from "../Assets/diyas.jpeg";
@@ -145,14 +139,14 @@ const Hero = () => {
 
           <div className="explore-horizontal-grid">
           {[
-             { img: Idols, name: "Idols", desc: "Bring divinity home", link: "Idols" },
-            { img: Diyas, name: "Pooja Items", desc: "For every ritual", link: "Diyas" },
-            { img: Incense, name: "Incense", desc: "Fragrance of faith", link: "Incense" },
-            { img: Essentials, name: "Essentials", desc: "Freshness & purity", link: "Pooja Essentials" },
-            { img: Kits, name: "Pooja Samagri", desc: "Complete kits", link: "Pooja%20Kits" },
-            { img: Kumkum, name: "Kumkum", desc: "Positive energy", link: "Kumkum%20%26%20Turmeric" },
-            { img: Idols, name: "Books & More", desc: "Knowledge for devotion", link: "Idols%20%26%20Murtis" },
-            { img: Diyas, name: "Flowers", desc: "Pure offerings", link: "Diyas%20%26%20Lamps" },
+            { img: Idols, name: "Idols", desc: "", link: "Idols" },
+            { img: Diyas, name: "Pooja Items", desc: "", link: "Diyas" },
+            { img: Incense, name: "Incense", desc: "", link: "Incense" },
+            { img: Essentials, name: "Essentials", desc: "", link: "Pooja Essentials" },
+            { img: Kits, name: "Pooja Samagri", desc: "", link: "Pooja%20Kits" },
+            { img: Kumkum, name: "Kumkum", desc: "", link: "Kumkum%20%26%20Turmeric" },
+            { img: Idols, name: "Books & More", desc: "", link: "Idols%20%26%20Murtis" },
+            { img: Diyas, name: "Flowers", desc: "", link: "Diyas%20%26%20Lamps" },
           ].map((cat) => (
             <Link
               key={cat.name}

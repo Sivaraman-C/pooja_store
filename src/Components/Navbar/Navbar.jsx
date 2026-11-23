@@ -4,7 +4,6 @@ import "./Navbar.css";
 import API_URL, { bypassHeaders } from "../../apiConfig";
 
 import Logo from "../Assets/Logo2.png";
-import Cart from "../Assets/cart.png";
 import { Link, useNavigate } from "react-router-dom";
 import LogoutPopup from "../LogoutPopup/LogoutPopup";
 

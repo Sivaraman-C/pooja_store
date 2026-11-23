@@ -40,6 +40,7 @@ import "./App.css";
 import { CartProvider } from "./Context/CartContext";
 import BottomNav from "./Components/BottomNav/BottomNav";
 import ScrollToTopButton from "./Components/ScrollToTopButton/ScrollToTopButton";
+import Chatbot from "./Components/Chatbot/Chatbot";
 
 function AdminRoute() {
   let user = null;
@@ -320,6 +321,7 @@ function App() {
       </Routes>
       {user && <BottomNav />}
       <ScrollToTopButton />
+      {user && <Chatbot />}
       </CartProvider>
 
     </BrowserRouter>
