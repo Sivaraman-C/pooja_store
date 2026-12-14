@@ -14,6 +14,7 @@ const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const chatbotRoutes = require("./routes/chatbotRoutes");
+const templeRoutes = require("./routes/templeRoutes");
 
 const app = express();
 
@@ -105,6 +106,11 @@ app.use(
 app.use(
     "/api/chatbot",
     chatbotRoutes
+);
+
+app.use(
+    "/api/temples",
+    templeRoutes
 );
 
 app.use((error, req, res, next) => {

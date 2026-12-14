@@ -84,6 +84,86 @@ const sendSmsConfirmation = async ({ phone, customerName, orderId, total }) => {
     await client.messages.create(message);
 };
 
+const normalizePhoneNumber = (phone, countryCode) => {
+    const rawPhone = String(phone || "").trim();
+    const digits = rawPhone.replace(/\D/g, "");
+    const countryDigits = String(countryCode || "").replace(/\D/g, "");
+
+    let internationalDigits = digits;
+    if (digits.length === 10 && countryDigits) {
+        internationalDigits = `${countryDigits}${digits}`;
+    } else if (digits.length === 11 && digits.startsWith("0") && countryDigits) {
+        internationalDigits = `${countryDigits}${digits.slice(1)}`;
+    }
+
+    if (internationalDigits.length < 8 || internationalDigits.length > 15) {
+        throw new Error("Customer phone number is invalid");
+    }
+
+    return `+${internationalDigits}`;
+};
+
+const sendWhatsAppOrderReceipt = async ({
+    phone,
+    customerName,
+    orderId,
+    items,
+    total,
+    paymentMethod,
+}) => {
+    const accountSid = process.env.TWILIO_ACCOUNT_SID;
+    const authToken = process.env.TWILIO_AUTH_TOKEN;
+    const sender = process.env.TWILIO_WHATSAPP_FROM;
+    const contentSid = process.env.TWILIO_WHATSAPP_CONTENT_SID;
+
+    if (!accountSid || !authToken || !sender || !contentSid) {
+        const error = new Error("WhatsApp receipt configuration is incomplete");
+        error.code = "WHATSAPP_CONFIG_INCOMPLETE";
+        throw error;
+    }
+
+    const senderNumber = String(sender).replace(/^whatsapp:/i, "").replace(/\s+/g, "").trim();
+    if (!/^\+[1-9]\d{7,14}$/.test(senderNumber)) {
+        const error = new Error("WhatsApp sender must be an E.164 phone number");
+        error.code = "WHATSAPP_SENDER_INVALID";
+        throw error;
+    }
+
+    if (!/^HX[0-9a-f]{32}$/i.test(contentSid)) {
+        const error = new Error("WhatsApp template SID must be a Twilio Content SID");
+        error.code = "WHATSAPP_TEMPLATE_INVALID";
+        throw error;
+    }
+
+    const recipient = normalizePhoneNumber(
+        phone,
+        process.env.TWILIO_WHATSAPP_COUNTRY_CODE || process.env.TWILIO_COUNTRY_CODE || "91"
+    );
+    const formatAmount = (amount) => Number(amount).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+    const itemDetails = items.map((item) => {
+        const quantity = Number(item.quantity);
+        const lineTotal = Number(item.price) * quantity;
+        return `${item.name} x ${quantity} - INR ${formatAmount(lineTotal)}`;
+    }).join("\n");
+
+    const client = twilio(accountSid, authToken);
+    await client.messages.create({
+        from: `whatsapp:${senderNumber}`,
+        to: `whatsapp:${recipient}`,
+        contentSid,
+        contentVariables: JSON.stringify({
+            1: customerName,
+            2: String(orderId),
+            3: itemDetails,
+            4: `INR ${formatAmount(total)}`,
+            5: paymentMethod,
+        }),
+    });
+};
+
 router.post("/", async (req, res) => {
     const {
         user_id: userId,
@@ -95,6 +175,7 @@ router.post("/", async (req, res) => {
         state,
         pincode,
         payment_method: paymentMethod,
+        send_whatsapp_receipt: sendWhatsAppReceipt,
     } = req.body;
 
     if (!userId || !customerName || !email || !phone || !address || !city || !state || !pincode || !paymentMethod) {
@@ -176,9 +257,40 @@ router.post("/", async (req, res) => {
             console.error("SMS CONFIRMATION ERROR:", smsError.message);
         }
 
+        let whatsappSent = false;
+        let whatsappMessage = "";
+        if (sendWhatsAppReceipt === true) {
+            try {
+                await sendWhatsAppOrderReceipt({
+                    phone,
+                    customerName,
+                    orderId: result.insertId,
+                    items: cart,
+                    total,
+                    paymentMethod,
+                });
+                whatsappSent = true;
+                whatsappMessage = "Your itemized WhatsApp receipt was sent.";
+            } catch (whatsappError) {
+                console.error("WHATSAPP ORDER RECEIPT ERROR:", whatsappError.message);
+                if (whatsappError.code === "WHATSAPP_CONFIG_INCOMPLETE") {
+                    whatsappMessage = "Order placed, but WhatsApp is not configured on the backend.";
+                } else if (whatsappError.code === "WHATSAPP_SENDER_INVALID") {
+                    whatsappMessage = "Order placed, but the Twilio WhatsApp sender number is invalid.";
+                } else if (whatsappError.code === "WHATSAPP_TEMPLATE_INVALID") {
+                    whatsappMessage = "Order placed, but the WhatsApp template SID must be the approved Twilio Content SID (starts with HX).";
+                } else {
+                    whatsappMessage = "Order placed, but WhatsApp could not send the receipt. Check the Twilio sender, template, and recipient setup.";
+                }
+            }
+        }
+
         res.status(201).json({
             message: "Order placed successfully",
             sms_sent: smsSent,
+            whatsapp_requested: sendWhatsAppReceipt === true,
+            whatsapp_sent: whatsappSent,
+            whatsapp_message: whatsappMessage,
             order: { id: result.insertId, total },
         });
     } catch (error) {

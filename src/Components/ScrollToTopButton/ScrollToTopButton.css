@@ -1,6 +1,6 @@
 .scroll-to-top-button {
   position: fixed;
-  right: 24px;
+  left: 24px;
   bottom: 24px;
   z-index: 10001;
   display: grid;
@@ -34,7 +34,7 @@
 
 @media (max-width: 768px) {
   .scroll-to-top-button {
-    right: 16px;
+    left: 16px;
     bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     width: 44px;
     height: 44px;

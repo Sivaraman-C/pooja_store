@@ -1,0 +1,859 @@
+.temples-page {
+  --temple-brown: #76361a;
+  --temple-wine: #83495b;
+  --temple-gold: #b7863f;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 34px 24px 72px;
+  color: #332c25;
+}
+
+.temples-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  margin-bottom: 58px;
+}
+
+.temples-hero-image {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e8d4b8;
+  box-shadow: 0 18px 48px rgba(73, 48, 25, 0.16);
+}
+
+.temples-hero-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(24, 19, 16, 0.7));
+  content: "";
+}
+
+.temples-hero-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.temples-image-caption {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.temples-hero-copy {
+  padding: 8px 0;
+}
+
+.temples-eyebrow {
+  margin: 0 0 12px;
+  color: var(--temple-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.temples-hero-copy h1 {
+  max-width: 620px;
+  margin: 0;
+  color: #342b25;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.12;
+}
+
+.temples-hero-description {
+  max-width: 560px;
+  margin: 18px 0 22px;
+  color: #72675e;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.temples-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 26px;
+}
+
+.temples-highlights span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #514840;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.temples-highlights i {
+  display: inline-flex;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f3ece7;
+  color: var(--temple-wine);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.temples-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.temples-primary-button,
+.temples-secondary-button,
+.temple-visit-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid var(--temple-wine);
+  border-radius: 24px;
+  background: var(--temple-wine);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.temples-primary-button:hover,
+.temples-secondary-button:hover,
+.temple-visit-button:hover {
+  transform: translateY(-1px);
+  background: #6f394b;
+  color: #fff;
+}
+
+.temples-secondary-button {
+  background: transparent;
+  color: var(--temple-wine);
+}
+
+.temples-secondary-button:hover {
+  color: #fff;
+}
+
+.temple-directory {
+  scroll-margin-top: 145px;
+}
+
+.temple-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+
+.temple-filter-control,
+.temple-clear-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #eee8e2;
+  border-radius: 24px;
+  background: #fff;
+  color: #514840;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.temple-filter-control > span:first-child {
+  color: var(--temple-wine);
+  font-weight: 700;
+}
+
+.temple-filter-label {
+  font-weight: 700;
+}
+
+.temple-filter-control input,
+.temple-filter-control select {
+  width: 150px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #72675e;
+  font: inherit;
+  font-size: 12px;
+}
+
+.temple-filter-control select {
+  width: auto;
+  min-width: 88px;
+  cursor: pointer;
+}
+
+.temple-filter-control input::placeholder {
+  color: #9c928a;
+}
+
+.temple-benefits-link {
+  cursor: pointer;
+}
+
+.temple-clear-button {
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.temple-clear-button:hover {
+  border-color: var(--temple-wine);
+  color: var(--temple-wine);
+}
+
+.temple-directory-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 0 0 20px;
+}
+
+.temple-directory-heading .temples-eyebrow {
+  margin-bottom: 6px;
+}
+
+.temple-directory-heading h2,
+.temple-benefits h2 {
+  margin: 0;
+  color: #342b25;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.temple-directory-heading > span {
+  color: #8a7b70;
+  font-size: 13px;
+}
+
+.temple-community-status {
+  margin: -20px 0 20px;
+  color: #8a514c;
+  font-size: 13px;
+  text-align: center;
+}
+
+.temple-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.temple-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #f0e9e1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(57, 39, 24, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.temple-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(57, 39, 24, 0.12);
+}
+
+.temple-card-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #f2e8dd;
+}
+
+.temple-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.temple-card:hover .temple-card-image img {
+  transform: scale(1.04);
+}
+
+.temple-favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #765968;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.temple-favorite-button.is-favorite {
+  color: #be4961;
+}
+
+.temple-card-content {
+  display: flex;
+  min-height: 205px;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.temple-card-deity {
+  color: var(--temple-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.temple-card-content h3 {
+  margin: 7px 0 6px;
+  color: #342b25;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.temple-card-location {
+  margin: 0;
+  color: #8a514c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.temple-card-location span {
+  color: #bf6d52;
+  font-size: 8px;
+}
+
+.temple-card-description {
+  margin: 11px 0 16px;
+  color: #7d746d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.temple-visit-button {
+  width: 100%;
+  min-height: 38px;
+  margin-top: auto;
+  box-sizing: border-box;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.temple-empty-state {
+  padding: 56px 20px;
+  border: 1px dashed #e6d9cd;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.temple-empty-state > span {
+  color: var(--temple-gold);
+  font-size: 30px;
+}
+
+.temple-empty-state h3 {
+  margin: 8px 0;
+  color: #342b25;
+}
+
+.temple-empty-state p {
+  margin: 0 0 16px;
+  color: #7d746d;
+  font-size: 13px;
+}
+
+.temple-benefits {
+  margin-top: 70px;
+  padding: 38px;
+  scroll-margin-top: 145px;
+  border-radius: 18px;
+  background: #fcf8f2;
+  text-align: center;
+}
+
+.temple-benefits h2 {
+  margin-bottom: 28px;
+}
+
+.temple-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.temple-benefit-grid article {
+  padding: 22px 18px;
+  border: 1px solid #f0e6dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.temple-benefit-grid article > span {
+  color: var(--temple-wine);
+  font-size: 24px;
+}
+
+.temple-benefit-grid h3 {
+  margin: 10px 0 6px;
+  color: #44372e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+}
+
+.temple-benefit-grid p {
+  margin: 0;
+  color: #7d746d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.temple-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(26, 22, 20, 0.58);
+}
+
+.temple-suggestion-modal {
+  display: flex;
+  width: min(100%, 650px);
+  max-height: min(92vh, 820px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  animation: templeModalEnter 0.2s ease-out;
+}
+
+@keyframes templeModalEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.temple-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid #eee9e5;
+}
+
+.temple-modal-header h2 {
+  margin: 0;
+  color: #342b25;
+  font-size: 20px;
+}
+
+.temple-modal-header p {
+  margin: 5px 0 0;
+  color: #8a817a;
+  font-size: 13px;
+}
+
+.temple-modal-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.temple-suggestion-form {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.temple-modal-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border-bottom: 1px solid #f1eeeb;
+}
+
+.temple-modal-progress span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #9a918a;
+  font-size: 12px;
+}
+
+.temple-modal-progress span::first-letter {
+  font-weight: 700;
+}
+
+.temple-modal-progress span.current {
+  color: #83495b;
+}
+
+.temple-modal-progress span.complete {
+  color: #45835d;
+}
+
+.temple-modal-progress b {
+  font-weight: 600;
+}
+
+.temple-modal-progress i {
+  width: 34px;
+  height: 1px;
+  background: #e8dfd8;
+}
+
+.temple-form-fields {
+  display: grid;
+  gap: 17px;
+  overflow-y: auto;
+  padding: 20px 26px;
+}
+
+.temple-form-fields > label {
+  display: grid;
+  gap: 7px;
+  color: #39332e;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.temple-form-fields em,
+.temple-submitter-types legend em {
+  color: #a64c59;
+  font-style: normal;
+}
+
+.temple-form-fields input,
+.temple-form-fields select,
+.temple-form-fields textarea {
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid #dedbd8;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #332c25;
+  font: inherit;
+  font-size: 14px;
+}
+
+.temple-form-fields textarea {
+  min-height: auto;
+  resize: vertical;
+}
+
+.temple-form-fields input:focus,
+.temple-form-fields select:focus,
+.temple-form-fields textarea:focus {
+  border-color: #83495b;
+  box-shadow: 0 0 0 3px rgba(131, 73, 91, 0.12);
+}
+
+.temple-submitter-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.temple-submitter-types legend {
+  margin-bottom: 10px;
+  color: #39332e;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.temple-submitter-types label {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid #dedbd8;
+  border-radius: 8px;
+  color: #5a514a;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.temple-submitter-types label.selected {
+  border-color: #83495b;
+  background: #fcf6f8;
+  color: #83495b;
+}
+
+.temple-submitter-types input {
+  width: 16px;
+  min-height: 16px;
+  margin: 0;
+  accent-color: #83495b;
+}
+
+.temple-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 26px;
+  border-top: 1px solid #eee9e5;
+  background: #fff;
+}
+
+.temple-modal-submit,
+.temple-modal-cancel,
+.temple-modal-back {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.temple-modal-submit {
+  background: #83495b;
+  color: #fff;
+}
+
+.temple-modal-submit:hover:not(:disabled) {
+  background: #6f394b;
+}
+
+.temple-modal-cancel,
+.temple-modal-back {
+  border-color: #e7e1dc;
+  background: #fff;
+  color: #655b54;
+}
+
+.temple-modal-submit:disabled,
+.temple-modal-cancel:disabled,
+.temple-modal-back:disabled,
+.temple-modal-close:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.temple-submit-error {
+  margin: 0 26px 14px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.temple-submit-success {
+  padding: 38px 28px;
+  text-align: center;
+}
+
+.temple-submit-success > span {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eaf5ee;
+  color: #378153;
+  font-size: 25px;
+}
+
+.temple-submit-success h3 {
+  margin: 14px 0 8px;
+  color: #342b25;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.temple-submit-success p {
+  max-width: 430px;
+  margin: 0 auto 22px;
+  color: #72675e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .temples-hero {
+    gap: 28px;
+  }
+
+  .temples-hero-image,
+  .temples-hero-image img {
+    min-height: 300px;
+  }
+
+  .temple-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .temples-page {
+    padding: 24px 16px 54px;
+  }
+
+  .temple-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .temple-suggestion-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .temple-modal-header,
+  .temple-modal-progress {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .temple-form-fields {
+    padding: 18px;
+  }
+
+  .temple-modal-footer {
+    padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .temple-submit-error {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .temples-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+
+  .temples-hero-image,
+  .temples-hero-image img {
+    min-height: 235px;
+  }
+
+  .temples-hero-copy h1 {
+    font-size: 34px;
+  }
+
+  .temples-hero-description {
+    margin: 13px 0 18px;
+    font-size: 14px;
+  }
+
+  .temples-highlights {
+    gap: 11px 10px;
+  }
+
+  .temples-highlights span {
+    align-items: flex-start;
+    font-size: 11px;
+  }
+
+  .temple-filter-bar {
+    justify-content: stretch;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .temple-filter-control {
+    flex: 1 1 calc(50% - 8px);
+    box-sizing: border-box;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0 10px;
+  }
+
+  .temple-filter-control input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .temple-filter-control select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .temple-filter-label {
+    display: none;
+  }
+
+  .temple-benefits-link,
+  .temple-clear-button {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .temple-directory-heading {
+    align-items: center;
+  }
+
+  .temple-card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .temple-card-image {
+    height: 220px;
+  }
+
+  .temple-card-content {
+    min-height: 190px;
+  }
+
+  .temple-benefits {
+    margin-top: 46px;
+    padding: 28px 16px;
+  }
+
+  .temple-benefit-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

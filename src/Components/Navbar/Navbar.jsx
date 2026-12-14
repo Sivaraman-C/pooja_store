@@ -6,6 +6,55 @@ import API_URL, { bypassHeaders } from "../../apiConfig";
 import Logo from "../Assets/Logo2.png";
 import { Link, useNavigate } from "react-router-dom";
 import LogoutPopup from "../LogoutPopup/LogoutPopup";
+import { shopCategories, shopNavigationGroups } from "../../data/shopNavigation";
+
+const mobileMenuGroups = [
+  {
+    id: "puja-store",
+    label: "Puja Store",
+    links: [
+      { label: "Shop All", to: "/shop" },
+      ...shopCategories.map((category) => ({
+        label: category.label,
+        to: `/shop?category=${encodeURIComponent(category.value)}`,
+      })),
+    ],
+  },
+  {
+    id: "vedic-store",
+    label: "Spiritual Vedic Store",
+    links: [
+      { label: "Pooja Essentials", to: "/shop?category=Pooja%20Essentials" },
+      { label: "Incense", to: "/shop?category=Incense" },
+      { label: "Diyas", to: "/shop?category=Diyas" },
+      { label: "Idols", to: "/shop?category=Idols" },
+    ],
+  },
+  {
+    id: "ritual-kits",
+    label: "Puja & Rituals Kit",
+    links: [
+      { label: "Pooja Kits", to: "/shop?category=Pooja%20Kits" },
+      { label: "Pooja Essentials", to: "/shop?category=Pooja%20Essentials" },
+    ],
+  },
+  {
+    id: "puja-seva",
+    label: "Puja & Seva",
+    links: [
+      { label: "Temple Directory", to: "/temples" },
+      { label: "Pooja Guides", to: "/pooja-guide" },
+    ],
+  },
+  {
+    id: "festivals",
+    label: "Festivals",
+    links: [
+      { label: "Festival Calendar", to: "/calendar" },
+      { label: "Festival Guides", to: "/pooja-guide" },
+    ],
+  },
+];
 
 const Navbar = () => {
   const [menu, setMenu] = useState("home");
@@ -13,6 +62,11 @@ const Navbar = () => {
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
+  const [showShopMenu, setShowShopMenu] = useState(false);
+  const [showProductMenu, setShowProductMenu] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [expandedMobileMenu, setExpandedMobileMenu] = useState("");
+  const [activeShopGroup, setActiveShopGroup] = useState(shopNavigationGroups[0].id);
 
   const profileRef = useRef(null);
   const mobileProfileRef = useRef(null);
@@ -122,6 +176,53 @@ const Navbar = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (!showMobileMenu) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setShowMobileMenu(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showMobileMenu]);
+
+  const closeMobileMenu = () => {
+    setShowMobileMenu(false);
+    setExpandedMobileMenu("");
+  };
+
+  const renderMobileMenuGroup = (group) => {
+    const expanded = expandedMobileMenu === group.id;
+
+    return (
+      <section className="mobile-navigation-group" key={group.id}>
+        <button
+          type="button"
+          className="mobile-navigation-trigger"
+          aria-expanded={expanded}
+          aria-controls={`mobile-navigation-submenu-${group.id}`}
+          onClick={() => setExpandedMobileMenu(expanded ? "" : group.id)}
+        >
+          {group.label}
+          <span className={`mobile-navigation-chevron ${expanded ? "expanded" : ""}`} aria-hidden="true">⌄</span>
+        </button>
+        {expanded && (
+          <div className="mobile-navigation-submenu" id={`mobile-navigation-submenu-${group.id}`}>
+            {group.links.map((item) => (
+              <Link to={item.to} key={`${group.id}-${item.label}`} onClick={closeMobileMenu}>{item.label}</Link>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  };
 
   const fetchCartData = async () => {
     const currentUser = JSON.parse(localStorage.getItem("user"));
@@ -453,7 +554,105 @@ const Navbar = () => {
           <div className="nav-sec-center">
             <ul className="nav-menu-list">
               <li className={menu === "home" ? "active" : ""} onClick={() => setMenu("home")}><Link to="/">Home</Link></li>
-              <li className={menu === "shop" ? "active" : ""} onClick={() => setMenu("shop")}><Link to="/shop">Shop</Link></li>
+              <li
+                className={`shop-nav-item ${menu === "shop" ? "active" : ""}`}
+                onMouseEnter={() => setShowProductMenu(true)}
+                onMouseLeave={() => setShowProductMenu(false)}
+              >
+                <Link
+                  to="/shop"
+                  className="shop-menu-trigger"
+                  aria-expanded={showProductMenu}
+                  aria-haspopup="true"
+                  onClick={() => {
+                    setMenu("shop");
+                    setShowProductMenu(false);
+                  }}
+                  onFocus={() => setShowProductMenu(true)}
+                >
+                  Shop <span className="shop-menu-chevron">⌄</span>
+                </Link>
+                {showProductMenu && (
+                  <div className="shop-simple-dropdown" role="menu" aria-label="Shop categories">
+                    <Link
+                      to="/shop"
+                      className="shop-simple-heading"
+                      onClick={() => setShowProductMenu(false)}
+                    >
+                      Shop All
+                    </Link>
+                    {shopCategories.map((category) => (
+                      <Link
+                        key={category.value}
+                        to={`/shop?category=${encodeURIComponent(category.value)}`}
+                        onClick={() => setShowProductMenu(false)}
+                        role="menuitem"
+                      >
+                        {category.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </li>
+              <li
+                className={`shop-nav-item ${menu === "pooja-kit" ? "active" : ""}`}
+                onMouseEnter={() => setShowShopMenu(true)}
+                onMouseLeave={() => setShowShopMenu(false)}
+              >
+                <Link
+                  to="/shop"
+                  className="shop-menu-trigger"
+                  aria-expanded={showShopMenu}
+                  aria-haspopup="true"
+                  onClick={() => {
+                    setMenu("pooja-kit");
+                    setShowShopMenu(false);
+                  }}
+                  onFocus={() => setShowShopMenu(true)}
+                >
+                  Pooja Kit <span className="shop-menu-chevron">⌄</span>
+                </Link>
+                {showShopMenu && (
+                  <div className="shop-mega-menu">
+                    <div className="shop-mega-categories" role="menu" aria-label="Shop categories">
+                      {shopNavigationGroups.map((group) => (
+                        <button
+                          key={group.id}
+                          type="button"
+                          className={`shop-mega-category ${activeShopGroup === group.id ? "selected" : ""}`}
+                          onMouseEnter={() => setActiveShopGroup(group.id)}
+                          onFocus={() => setActiveShopGroup(group.id)}
+                          onClick={() => setActiveShopGroup(group.id)}
+                          role="menuitem"
+                        >
+                          {group.label}<span aria-hidden="true">›</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="shop-mega-links">
+                      <Link
+                        to="/shop"
+                        className="shop-mega-heading"
+                        onClick={() => setShowShopMenu(false)}
+                      >
+                        Shop All
+                      </Link>
+                      {shopNavigationGroups
+                        .find((group) => group.id === activeShopGroup)
+                        ?.categories.map((category) => (
+                          <Link
+                            key={category.value}
+                            to={`/shop?category=${encodeURIComponent(category.value)}`}
+                            onClick={() => setShowShopMenu(false)}
+                          >
+                            {category.label}
+                          </Link>
+                        ))}
+                    </div>
+                  </div>
+                )}
+              </li>
+              <li className={menu === "temples" ? "active" : ""} onClick={() => setMenu("temples")}><Link to="/temples">Temple</Link></li>
               <li className={menu === "calendar" ? "active" : ""} onClick={() => setMenu("calendar")}><Link to="/calendar">Calendar</Link></li>
               <li className={menu === "about" ? "active" : ""} onClick={() => setMenu("about")}><Link to="/about">About</Link></li>
               <li className={menu === "contact" ? "active" : ""} onClick={() => setMenu("contact")}><Link to="/contact">Contact</Link></li>
@@ -493,7 +692,14 @@ const Navbar = () => {
           <div className="mobile-navbar-content">
             <div className="mobile-primary-row">
               <div className="mobile-left">
-                <button className="mobile-hamburger" onClick={() => navigate("/menu")}>
+                <button
+                  type="button"
+                  className="mobile-hamburger"
+                  aria-label="Open navigation menu"
+                  aria-expanded={showMobileMenu}
+                  aria-controls="mobile-navigation-drawer"
+                  onClick={() => setShowMobileMenu(true)}
+                >
                   <span></span><span></span><span></span>
                 </button>
                 <Link to="/" className="mobile-logo-link">
@@ -543,6 +749,48 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
+      {showMobileMenu && (
+        <div className="mobile-navigation-overlay">
+          <button
+            type="button"
+            className="mobile-navigation-backdrop"
+            onClick={closeMobileMenu}
+            aria-label="Close navigation menu"
+          />
+          <nav
+            id="mobile-navigation-drawer"
+            className="mobile-navigation-drawer"
+            aria-label="Main navigation"
+          >
+            <div className="mobile-navigation-header">
+              <Link to="/" className="mobile-navigation-logo" onClick={closeMobileMenu}>
+                <img src={Logo} alt="Devaloka home" />
+              </Link>
+              <button
+                type="button"
+                className="mobile-navigation-close"
+                onClick={closeMobileMenu}
+                aria-label="Close navigation menu"
+              >
+                ×
+              </button>
+            </div>
+            <Link to="/" className="mobile-navigation-link" onClick={closeMobileMenu}>Home</Link>
+            {mobileMenuGroups.filter((group) => group.id !== "festivals").map(renderMobileMenuGroup)}
+            <Link to="/temples" className="mobile-navigation-link" onClick={closeMobileMenu}>Temples</Link>
+            {mobileMenuGroups.filter((group) => group.id === "festivals").map(renderMobileMenuGroup)}
+            <Link to="/pooja-guide" className="mobile-navigation-link" onClick={closeMobileMenu}>Library</Link>
+            <Link to="/shop" className="mobile-navigation-link" onClick={closeMobileMenu}>Express Delivery</Link>
+            <Link to="/contact" className="mobile-navigation-link" onClick={closeMobileMenu}>Contact Us</Link>
+            {user ? (
+              <Link to="/profile" className="mobile-navigation-link mobile-navigation-account" onClick={closeMobileMenu}>My Profile</Link>
+            ) : (
+              <Link to="/login" className="mobile-navigation-link mobile-navigation-account" onClick={closeMobileMenu}>Login</Link>
+            )}
+          </nav>
+        </div>
+      )}
 
       {showLocationModal && (
         <div className="location-modal-overlay" onClick={() => setShowLocationModal(false)}>

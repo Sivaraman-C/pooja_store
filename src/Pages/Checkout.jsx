@@ -24,6 +24,7 @@ const Checkout = () => {
   const [order, setOrder] = useState(null);
   const [cartItems, setCartItems] = useState([]);
   const [cartLoaded, setCartLoaded] = useState(false);
+  const [sendWhatsappReceipt, setSendWhatsappReceipt] = useState(false);
 
   useEffect(() => {
     if (!userId) return;
@@ -93,7 +94,11 @@ const Checkout = () => {
       const response = await fetch(`${API_URL}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, user_id: userId }),
+        body: JSON.stringify({
+          ...form,
+          user_id: userId,
+          send_whatsapp_receipt: sendWhatsappReceipt,
+        }),
       });
       const data = await response.json();
 
@@ -101,7 +106,12 @@ const Checkout = () => {
         throw new Error(data.message || "Unable to place order");
       }
 
-      setOrder(data.order);
+      setOrder({
+        ...data.order,
+        whatsapp_requested: data.whatsapp_requested === true,
+        whatsapp_sent: data.whatsapp_sent === true,
+        whatsapp_message: data.whatsapp_message || "",
+      });
       window.dispatchEvent(new Event("cartUpdated"));
     } catch (requestError) {
       setError(requestError.message || "Unable to place order");
@@ -128,6 +138,11 @@ const Checkout = () => {
           <p className="checkout-eyebrow">ORDER CONFIRMED</p>
           <h1>Thank you for your order.</h1>
           <p>Your order #{order.id} has been placed successfully.</p>
+          {order.whatsapp_requested && (
+            <p className={order.whatsapp_sent ? "whatsapp-receipt-sent" : "whatsapp-receipt-error"} role="status">
+              {order.whatsapp_message}
+            </p>
+          )}
           <button className="checkout-button" onClick={() => navigate("/")}>Continue shopping</button>
         </div>
       </main>
@@ -173,6 +188,14 @@ const Checkout = () => {
                 </label>
               ))}
             </div>
+            <label className="whatsapp-opt-in">
+              <input
+                type="checkbox"
+                checked={sendWhatsappReceipt}
+                onChange={(event) => setSendWhatsappReceipt(event.target.checked)}
+              />
+              <span>I agree to receive my itemized order receipt on WhatsApp at the phone number above.</span>
+            </label>
             <h2>Payment method</h2>
             <label className="payment-option">
               <input type="radio" name="payment_method" value="Cash on delivery" checked={form.payment_method === "Cash on delivery"} onChange={handleChange} />
@@ -186,7 +209,7 @@ const Checkout = () => {
 
           <aside className="checkout-summary">
             <h2>Ready to place it?</h2>
-            <p>Your cart items will be reserved and sent to the address above.</p>
+            <p>The items and quantities in your cart will be included in this order.</p>
             {error && <div className="checkout-error">{error}</div>}
             <button className="checkout-button" type="submit" disabled={submitting}>
               {submitting ? "Placing order..." : "Place order"}

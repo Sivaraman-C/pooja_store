@@ -18,6 +18,8 @@
 .checkout-fields .field-wide { grid-column: 1 / -1; }
 .checkout-fields input { height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d8d0c7; background: #fff; color: #332c26; font: inherit; }
 .checkout-fields input:focus { outline: 2px solid #f1c2b5; border-color: #ff3d00; }
+.whatsapp-opt-in { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; color: #766c61; font-size: 13px; line-height: 1.5; }
+.whatsapp-opt-in input { flex: 0 0 auto; margin: 2px 0 0; accent-color: #128c7e; }
 .payment-option { display: flex; gap: 10px; align-items: center; margin: 14px 0; color: #332c26; }
 .payment-option span { color: #766c61; font-size: 12px; }
 .checkout-summary { padding: 26px; background: #fff; border: 1px solid #e4dfd7; }
@@ -30,6 +32,8 @@
 .checkout-message { width: min(90%, 620px); padding: 72px 20px; text-align: center; border-top: 1px solid #e4dfd7; }
 .checkout-message h1 { margin-bottom: 14px; }
 .checkout-message p:not(.checkout-eyebrow) { margin-bottom: 26px; color: #766c61; }
+.checkout-message .whatsapp-receipt-sent { color: #237a52; }
+.checkout-message .whatsapp-receipt-error { color: #a33a24; }
 .checkout-message .checkout-button { width: auto; }
 
 @media (max-width: 760px) {

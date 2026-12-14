@@ -22,6 +22,7 @@ import Idols from "./Pages/Idols";
 import Diyas from "./Pages/Diyas";
 import Incense from "./Pages/Incense";
 import ProductDetail from "./Pages/ProductDetail";
+import Temples from "./Pages/Temples";
 
 import AdminLayout from "./Components/Admin/AdminLayout/AdminLayout";
 import Dashboard from "./Components/Admin/Dashboard/Dashboard";
@@ -35,6 +36,7 @@ import Customers from "./Components/Admin/Customers/Customers";
 import Admins from "./Components/Admin/Admins/Admins";
 import AdminProfile from "./Components/Admin/AdminProfile/AdminProfile";
 import Settings from "./Components/Admin/Settings/Settings";
+import AdminTemples from "./Components/Admin/Temples/Temples";
 
 import "./App.css";
 import { CartProvider } from "./Context/CartContext";
@@ -158,6 +160,16 @@ function App() {
             <>
               <Navbar />
               <FestivalCalendar />
+            </>
+          }
+        />
+
+        <Route
+          path="/temples"
+          element={
+            <>
+              <Navbar />
+              <Temples />
             </>
           }
         />
@@ -312,6 +324,7 @@ function App() {
           <Route path="orders" element={<Orders />} />
           <Route path="order-items" element={<OrderItems />} />
           <Route path="categories" element={<Categories />} />
+          <Route path="temples" element={<AdminTemples />} />
           <Route path="customers" element={<Customers />} />
           <Route path="admins" element={<Admins />} />
           <Route path="profile" element={<AdminProfile />} />

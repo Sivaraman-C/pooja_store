@@ -232,10 +232,10 @@
   40% { transform: translateY(-5px); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .chatbot-root {
     right: 10px;
-    bottom: 82px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   }
 
   .chatbot-launcher {

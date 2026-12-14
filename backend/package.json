@@ -6,7 +6,10 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "migrate:product-images": "node migrations/add_product_images.js"
+    "start:local": "node server.local.js",
+    "migrate:product-images": "node migrations/add_product_images.js",
+    "migrate:temples": "node migrations/create_temples_table.js",
+    "migrate:temple-mirror-id": "node migrations/add_temple_server_id.js"
   },
   "keywords": [],
   "author": "",

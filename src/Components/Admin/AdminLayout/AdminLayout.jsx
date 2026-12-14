@@ -67,6 +67,11 @@ const AdminLayout = () => {
             Categories
           </NavLink>
 
+          <NavLink to="/admin/temples">
+            <span>♧</span>
+            Temples
+          </NavLink>
+
           <NavLink to="/admin/customers">
             <span>♙</span>
             Customers
